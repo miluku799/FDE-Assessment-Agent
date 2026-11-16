@@ -112,7 +112,9 @@ Follow `templates/quiz-m01-key.md`.
 2. One entry per quiz item, in quiz order, no missing and no extra entries, no duplicates.
 3. Each entry heading is `## QN - Answer: X` with a plain hyphen. For multiple choice, `X` is the
    bare letter with no bold and nothing before it: `## Q4 - Answer: C`. For open items, `X` is a
-   short model answer.
+   short phrase of at most eight words, in sentence case, with no full stop:
+   `## Q9 - Answer: Sort a copy, not the original`. Put the full model answer in the entry body,
+   not the heading.
 4. Multiple choice body, one line per option in letter order:
    - Each wrong option: `- L: A student choosing this thinks ...`, naming the misconception.
    - The correct option: `- **X is correct.**` followed by the reason, and the `SP-` ID wherever
@@ -172,6 +174,8 @@ Re-read each file you wrote and confirm, item by item:
     `ta-feedback`, and `instructor key`. Every hit must be removed. Do not grep for the bare word
     `key`: Python terms such as `sorted(key=...)` are legitimate quiz content.
 11. Grep all three files for the em dash character and for `{`.
+12. Every key heading is short and in sentence case: for open items, `X` is at most eight words
+    with no full stop, and the full model answer sits in the entry body.
 
 Fix what fails before you report. Report anything you could not fix under `GAPS`.
 
