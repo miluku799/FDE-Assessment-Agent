@@ -29,7 +29,8 @@ back to you.
 1. `STYLE.md`.
 2. The three templates: `templates/quiz-m01.md`, `templates/quiz-m01-key.md`,
    `templates/ta-feedback-pack-m01.md`. Follow their structure exactly, because the checker
-   parses it.
+   parses it. Where a template's wording conflicts with the rules in this file (for example
+   "unless stated" or "graded for being right"), the rules in this file win.
 3. `specs/assessment-designer-spec.md`.
 4. `01-syllabus/syllabus.md`: the module's outcome IDs, its running case, the capstone, and the
    depth mark of every topic (`mention`, `explain`, `practise`). This is the authority.
@@ -70,8 +71,11 @@ today's date from the task. For `stage`, follow the templates, not `STYLE.md`:
 
 ## The quiz
 
-Follow `templates/quiz-m01.md`.
+Follow `templates/quiz-m01.md`, except where a rule below changes its wording. Where the template
+and a rule below disagree, the rule wins.
 
+0. The quiz intro says exactly: "Each multiple choice question has exactly one correct answer."
+   Never write "unless stated" or any other hedge on that sentence.
 1. Take the item count and the difficulty mix from the syllabus quiz contract when it gives one,
    exactly as written there. Only if the syllabus gives no quiz contract, write 10 items: 5
    `basic`, 3 `standard`, 2 `stretch`. Either way, keep at least one `stretch` item, because the
@@ -83,26 +87,38 @@ Follow `templates/quiz-m01.md`.
 4. Every outcome the module covers is tested by at least one item.
 5. Test only topics marked `explain` or `practise`. Never a `mention` topic.
 6. Multiple choice items have exactly four options, each on its own line starting at column one
-   as `A. `, `B. `, `C. `, `D. ` (letter, full stop, space). Exactly one is correct. Every wrong
+   as `A. `, `B. `, `C. `, `D. ` (letter, full stop, space). Put one blank line between each
+   option and the next, so each option renders as its own paragraph in the PDF. Without the
+   blank line the renderer joins the options into one line. Exactly one is correct. Every wrong
    option is a plausible answer a real learner would give, built from a misconception in the
    source pack or the deck where one exists. No "all of the above", no joke options.
 7. At least half the items name the capstone or the module's running case. Use the syllabus
    wording for both.
 8. At least one judgement item. It starts with `**Requirement:**` stating the rule, then shows the
-   output, diff, or log the learner judges, then asks what that output proves and does not prove.
+   output, diff, or log the learner judges, then asks in plain words: "Does this output meet the
+   requirement? What does it show, and what does it not show?" Do not use words like "verdict".
    The output must be computable by hand from the inputs stated in the item. Never invent the text
    a real tool prints: if no `SP-` claim records it, show only what the requirement determines.
+   If you worked the output out by hand, say only: "This output was worked out by hand from the
+   code." Nothing more about where it came from.
 9. At least one transfer item. It is a `stretch` item and its body starts with `**Transfer.**`.
-   The `**Transfer.**` label goes on a stretch item and nowhere else. It applies the module skill
-   to a situation the capstone never covers.
+   The `**Transfer.**` label goes on a stretch item and nowhere else. It must change the problem,
+   not just the names. The learner either chooses which module tools to use, or combines them in
+   a way the capstone and the lab never show. Renaming the capstone's list or data and repeating
+   the capstone's steps is not transfer. It still tests only `explain` or `practise` topics.
 10. The last section is `## Predict and reflect`, after every question, with a `**Predict.**`
-    prompt and a `**Reflect.**` prompt tied to a hands-on step of the lab. It states in plain
-    words that neither answer is graded for being right.
+    prompt and a `**Reflect.**` prompt tied to a hands-on step of the lab. It says exactly:
+    "These two prompts are not graded." Never write "not graded for being right" or any other
+    qualified version, even though the template does.
 11. No trick questions. No double negatives, no "which is NOT" that hinges on one word, no option
     that is right only on a technicality. Every item is answerable from the course material alone,
     and the stem contains everything needed to derive the answer.
 12. Boundaries are exact. "Over 100" excludes 100. "At least 100" includes 100. Wherever an item
     turns on a limit, state it in those exact words and check the edge case against your answer.
+13. Every sentence in the quiz is written for a high school student taking it. No notes meant
+    for the author, the instructor, or a reviewer: nothing like "Nobody has captured a real run",
+    no remarks about sources, provenance, or how an item was built. Use plain, everyday words a
+    student would use.
 
 ## The answer key
 
@@ -125,6 +141,11 @@ Follow `templates/quiz-m01-key.md`.
    verdict.
 6. Transfer items add: `What a learner who pattern-matched the capstone would answer instead:`
    followed by one line.
+7. Every open item (any item that is not multiple choice) adds a short marking guide after the
+   model answer, with three lines: `Full credit:`, `Partial credit:`, and `No credit:`, each
+   naming what an answer must show. If a learner could reach the result by a different method
+   than the model answer (for example a different built-in or a loop instead of a method), add
+   `Alternative methods:` and say plainly whether each one earns full, partial, or no credit.
 
 ## The TA feedback pack
 
@@ -176,6 +197,23 @@ Re-read each file you wrote and confirm, item by item:
 11. Grep all three files for the em dash character and for `{`.
 12. Every key heading is short and in sentence case: for open items, `X` is at most eight words
     with no full stop, and the full model answer sits in the entry body.
+13. Option layout: in every multiple choice item, `A. ` to `D. ` each start at column one, and
+    there is exactly one blank line between consecutive options. No two option lines touch.
+14. Quiz intro: it contains "Each multiple choice question has exactly one correct answer." Grep
+    the quiz for `unless stated`. Every hit must be removed.
+15. Predict and reflect: it contains "These two prompts are not graded." Grep the quiz for
+    `graded for being right`. Every hit must be removed.
+16. Transfer: name what the transfer item changes about the problem compared with the capstone
+    and the lab (a tool choice the learner must make, or a combination never shown). If the only
+    change is names or data values, rewrite it. Confirm it tests only `explain` or `practise`
+    topics.
+17. Student wording: read every quiz sentence as a high school student. Remove any note aimed at
+    the author, instructor, or reviewer. Grep for `verdict`, `captured`, `real run`, and
+    `provenance`, and reword every hit. Any hand-worked output is described only as "This output
+    was worked out by hand from the code."
+18. Marking guide: every open item in the key has `Full credit:`, `Partial credit:`, and
+    `No credit:` lines, and `Alternative methods:` with a clear credit ruling wherever another
+    method could appear.
 
 Fix what fails before you report. Report anything you could not fix under `GAPS`.
 
