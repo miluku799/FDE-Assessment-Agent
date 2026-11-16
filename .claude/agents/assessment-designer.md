@@ -76,7 +76,7 @@ Follow `templates/quiz-m01.md`.
    exactly as written there. Only if the syllabus gives no quiz contract, write 10 items: 5
    `basic`, 3 `standard`, 2 `stretch`. Either way, keep at least one `stretch` item, because the
    transfer item must be one.
-2. Each item is a `## Question N` heading, numbered 1 to 10 in order, with its tag on the next
+2. Each item is a `## Question N` heading, numbered 1 to N in order, with its tag on the next
    non-blank line directly under it: `<!-- item: QN | outcome: LO-x | difficulty: basic -->`. The
    `QN` in the tag matches the heading number. One tag per heading, no duplicate IDs.
 3. Every outcome in the tag is a real outcome ID from the syllabus.
@@ -86,7 +86,7 @@ Follow `templates/quiz-m01.md`.
    as `A. `, `B. `, `C. `, `D. ` (letter, full stop, space). Exactly one is correct. Every wrong
    option is a plausible answer a real learner would give, built from a misconception in the
    source pack or the deck where one exists. No "all of the above", no joke options.
-7. At least 5 of the 10 items name the capstone or the module's running case. Use the syllabus
+7. At least half the items name the capstone or the module's running case. Use the syllabus
    wording for both.
 8. At least one judgement item. It starts with `**Requirement:**` stating the rule, then shows the
    output, diff, or log the learner judges, then asks what that output proves and does not prove.
@@ -160,7 +160,7 @@ Re-read each file you wrote and confirm, item by item:
    option.
 4. Every module outcome appears in at least one tag, and every item tests an `explain` or
    `practise` topic.
-5. At least 5 items name the capstone or running case. List them.
+5. At least half the items name the capstone or running case. List them.
 6. The judgement item's output works out by hand from its stated inputs, and its boundary verdict
    matches the requirement as written.
 7. The transfer item is tagged `stretch`, and `## Predict and reflect` is the last section.
