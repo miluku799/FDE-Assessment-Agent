@@ -72,7 +72,10 @@ today's date from the task. For `stage`, follow the templates, not `STYLE.md`:
 
 Follow `templates/quiz-m01.md`.
 
-1. Exactly 10 items: 5 `basic`, 3 `standard`, 2 `stretch`. Not about this, exactly this.
+1. Take the item count and the difficulty mix from the syllabus quiz contract when it gives one,
+   exactly as written there. Only if the syllabus gives no quiz contract, write 10 items: 5
+   `basic`, 3 `standard`, 2 `stretch`. Either way, keep at least one `stretch` item, because the
+   transfer item must be one.
 2. Each item is a `## Question N` heading, numbered 1 to 10 in order, with its tag on the next
    non-blank line directly under it: `<!-- item: QN | outcome: LO-x | difficulty: basic -->`. The
    `QN` in the tag matches the heading number. One tag per heading, no duplicate IDs.
@@ -150,7 +153,8 @@ will.
 
 Re-read each file you wrote and confirm, item by item:
 
-1. Count the tags by difficulty: 5 basic, 3 standard, 2 stretch.
+1. Count the tags by difficulty and confirm they match the syllabus quiz contract, or 5 basic, 3
+   standard, 2 stretch if the syllabus gives none. At least one is `stretch`.
 2. Every `## Question N` has its tag directly under it, and the tag ID is `QN` for the same N.
 3. Every multiple choice item has `A. ` to `D. ` at the start of a line and exactly one correct
    option.
