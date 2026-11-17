@@ -1,38 +1,30 @@
-# Submission
+# Submission: task 5a (Guided), rebuild the quiz agent
 
-Put what you hand in here. Page 06 of the learning kit explains each file and how it is graded,
-and its `sample-submission/` folder shows a finished set.
+## What I built
 
-**First the output.** The renderer writes it to `dist/`, which is not in Git, so copy it here
-yourself. Hand it in as the renderer wrote it, without editing it.
+`.claude/agents/assessment-designer.md`: the agent that writes each module's student quiz, instructor answer key and TA feedback pack. I wrote it from `specs/assessment-designer-spec.md` with help from Claude Code. Then I ran it on `intro-python-lists-hs` module 1 and improved it over four rounds until the checker showed no blocking findings and my hand check passed.
 
-| Task | File | Where it comes from |
+## Commits
+
+| | Commit | What it is |
 | --- | --- | --- |
-| Guided (5a) | `quiz-after.pdf` | Copy `courses/intro-python-lists-hs/dist/03-assessments/student/quiz-m01.pdf` |
-| Challenge (5b) | `deck-after.pdf` | Copy `courses/intro-python-lists-hs/dist/02-deck/deck-m01.pdf` |
-| Challenge (5b) | `deck-before.pdf` | The same deck, rendered and committed before your first change |
+| Before | `a93b9da` | Starter with the agent missing, plus `qa-report-before.md` |
+| First agent | `4ef4f31` | First version of the agent, all agent tests pass |
+| After | `caba9dc` | Final agent output (Round 4), checker 0 blocking |
 
-**Then the evidence.**
+Each round is its own commit in between (`Round 1` to `Round 4` in `git log`).
 
-| File | What goes in it |
+## Files in this folder
+
+| File | What it is |
 | --- | --- |
-| `README.md` | Replace this file: which task, what you changed, the commit ID before and after |
-| `qa-report-before.md` | Your "before": test and checker output (Guided) or the QA report (Challenge) |
-| `qa-report-after.md` | The same, after your change |
-| `slide-scores.csv` | Challenge only: `concept,before_slide,before_score,after_slide,after_score,note` |
-| `report.md` | One page: the problem, what you changed, the results, what did not work, the limits |
-| `video-link.md` | Optional. Link to your 3-minute video |
-| `ai-usage.md` | How you used AI, and one place you did not take its suggestion, and why |
+| `quiz-after.pdf` | The quiz the agent wrote, as a student sees it, copied unchanged from `dist/03-assessments/student/quiz-m01.pdf` |
+| `qa-report-before.md` | Agent tests and checker before the change: 1 failing test, 3 blocking `MANIFEST-MISSING` |
+| `qa-report-after.md` | Agent tests and checker after: 11 of 11 tests pass, 0 blocking, 1 known deck minor |
+| `report.md` | The problem, what I changed, results with three hand-checked questions, what did not work, limits |
+| `ai-usage.md` | How I used AI, and where I did not take its suggestion, and why |
 
-Commit `qa-report-before.md` (and, for the Challenge, `deck-before.pdf`) before you change anything.
+## How to check it
 
-## How to submit
-
-1. Push everything to your repo on GitHub, including this folder.
-2. Add `AzurePartners` as a collaborator, so a mentor can open your private repo: **Settings**,
-   **Collaborators**, **Add people**, then type `AzurePartners`.
-3. Fill in the [hand-in form](https://forms.gle/YkC7uzLZuwVbCZVFA): your repo link, the final
-   commit ID, and a short reflection.
-
-Changed something after you submitted? Push it and fill in the form again. The mentor reviews your
-latest submission.
+    python3 -m unittest scripts/test_agents.py -v
+    python3 scripts/check_package.py intro-python-lists-hs --through production --no-pdf
