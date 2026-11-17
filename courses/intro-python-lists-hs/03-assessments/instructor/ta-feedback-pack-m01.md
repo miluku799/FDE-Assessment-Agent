@@ -12,52 +12,46 @@ outcomes: LO-1, LO-2, LO-3, LO-4, LO-5
 Safe for the ta-agent. Contains criteria and misconception explanations only. No literal answers,
 no solutions, no answer letters. Write it assuming a student will read it.
 
-This pack supports human grading. Nothing here grades a student's work.
-
 ## What each quiz item measures
 
 | Item | Outcome | What it checks | Common confusion, explained without the answer |
 | --- | --- | --- | --- |
-| Q1 | LO-2 | Reading the first item of a list by its index | Everyday counting starts at one, so some learners carry that habit into list positions. Others reach for a number they have just seen, such as the count of items. |
-| Q2 | LO-2 | How the item count, the last valid index, and a missing index relate | Learners often treat the count and the last position as one number. Others expect a missing position to give an empty value instead of stopping the program. |
-| Q3 | LO-3 | What `append()` changes and what it hands back | Many functions give a result, so learners expect the same here. A method can change a list without handing anything useful back. Ask what the change is and what the return value is, as two separate things. |
-| Q4 | LO-3 | What kind of input `remove()` takes | The shape of a number in brackets after a list name looks like a position. Some learners assume a delete that finds nothing is harmless. The question is what `remove()` compares against. |
-| Q5 | LO-5 | Reading an error for its type and line, and deciding which side of a mismatch is wrong | Learners may fix whichever side is easier to edit. The written requirement in the item decides which side holds the mistake. Others expect lines below a failing line to still run. |
-| Q6 | LO-4 | What the loop variable holds on a given pass | Learners who have seen numbers in loops elsewhere expect the variable to count. The loop variable is a name, and the item asks what it refers to. |
-| Q7 | LO-4 | Judging output against a written requirement, including what a clean run does not show | A run with no error feels like a pass. The item asks learners to compare each printed number with the requirement and to say what the output does and does not establish. |
-| Q8 | LO-1 | Applying the five capstone steps to a new list in a new context | Learners may copy the shape of `playlist.py` without checking each piece against the new names and labels. Ask them to trace their own lines by hand and compare the result with the five tasks listed. |
+| Q1 | LO-2 | Picking one item out of a list by its index | Learners often carry an everyday habit of counting into the brackets. Others mix up a count of items with a position. Ask them to compare what Lab Step 1 printed with what they predicted. |
+| Q2 | LO-2 | Relating the number of items, the range of valid indexes, and what happens outside that range | Learners treat the count and the last position as the same number, or expect a missing index to give a quiet result instead of stopping the program. |
+| Q3 | LO-3 | What `append()` changes and what it gives back | Many functions hand back a result, so learners expect the same here. Encourage them to separate the effect on the list from the value that comes back. Lab Step 2 shows a case where a printed result surprises people. |
+| Q4 | LO-3 | What `remove()` looks at when it searches | The square brackets and the number look like a position, so learners carry the idea of a position into the method. The lab's Step 3 sentence on what `remove()` takes is the place to look. |
+| Q5 | LO-5 | Reading an error report, linking it to the line, and saying what the run does and does not show | Learners stop at "there is an error" and skip the line number and the cause. Others expect later lines to still run. Some want to change the list to fit the typo, but the written specification fixes the list. |
+| Q6 | LO-4 | What the loop variable holds on each pass | Learners expect a loop to hand out numbers, as loops do in other languages or in maths. Remind them to read the line `for song in songs` aloud and say what each word names. |
+| Q7 | LO-4 | Reading numbered output and finding why the numbers are off | Learners change something that looks related, such as the order of the printed values, without tracing where the counter starts and where it changes. Ask them to trace the counter by hand for the first two passes. |
+| Q8 | LO-1 | Planning and writing a whole program for a new list, using several list tools together | Learners copy the playlist steps line by line and skip the new conditions in the stem. Common slips are the wrong tool for a position near the end, a counter that starts in the wrong place, and a wrong picture of what `remove()` does when a name appears twice. |
 
 ## Lab rubric criteria
 
-Grade `playlist.py` against the lab's expected-output block, by a human, line by line.
+The lab deliverable is `playlist.py`. A human grader checks each of these by running the file and reading it.
 
-- Running the file produces exactly six lines of output and nothing else, with no `setup ok` line left over.
-- The run reaches the last line of the file without an error.
-- The list line still holds the four starting titles from the starter file.
-- The count line is produced by calling `len()` on the list, not by typing a number.
-- The first-song line is produced by reading the list by its index, not by typing the title.
-- The new song is added by a method call on its own line, placed above the lines that print.
-- The song is dropped by naming it in a `remove()` call, and the name matches a list item letter for letter.
-- A `for` loop visits every song, and the print line inside it is indented under the loop.
-- The numbers on the numbered lines run 1 to 4, one per line, in list order.
-- The counter variable is set before the loop and changed on its own line inside the loop.
-- The learner can say, in their own words, what `append()` and `remove()` each change in the list.
-- The Step 3 prediction and the later note on what happened are both written, whether or not the prediction held.
-- If the learner used their own titles as the extension, they compared against the expected-output block only with the original titles.
+- Running `python playlist.py` prints exactly six lines and nothing else. There is no `setup ok` line and no error.
+- The first printed line starts with `Songs:` and shows the number of songs after one song is added and one is removed.
+- The second printed line starts with `First song:` and shows the first song. The code gets it with an index, not by typing the title again.
+- The count in the first line comes from `len()` applied to the list, not from a typed number.
+- The song "Garden Song" is added by a method call on its own line, and that line sits above the lines that print the count and the first song.
+- The `remove()` line names a song that matches a list item letter for letter, and the run reaches the end without a `ValueError`. The list itself keeps its original four titles.
+- The numbered lines come from a `for` loop over the list, one line per song, with the number first and the song after it.
+- The numbers on those lines run from 1 up by one, and the counter is changed inside the loop, on its own line.
+- The program does not use `enumerate()`, `range()`, `if`, `try`, or `except`.
+- In the debrief, the learner states the error type and the line number Python reported when the starter's `remove()` line first ran, in their own words.
+- The learner's Step 3 prediction is written down before the run. The prediction is not graded for being right.
 
 ## Hints that do not give the answer
 
-- Q1: Point at the first title in the list and ask how many titles come before it. Which number does that give?
-- Q1 and Q2: Look at the diagram of four cells on slide 4. What number sits above the last cell, and what does `len()` report for the same list?
-- Q2: Write the valid positions for a four-item list on paper. Is the number in the question on your list?
-- Q3: Treat the change and the handed-back value as two questions. After the line runs, what does `songs` hold, and what does the left-hand name hold? Slide 7 shows both.
-- Q4: What does `remove()` compare with each item? Read the first bullet on slide 9 and decide whether a number could equal a song title.
-- Q5: Which source decides whether the list or the name is wrong? Read the requirement at the top of the item again.
-- Q5: Python runs lines from the top. Which line does it reach first that cannot finish, and what happens to the lines below it? Compare your guess with the Step 3 prediction you wrote in the lab.
-- Q6: Pick the first pass and write down what the loop variable holds. Then do the same for the second pass. Slide 13 shows each pass.
-- Q7: Write the number the requirement allows on the first line. Then write the number the output shows. Do they match?
-- Q7: Ask two separate questions. What did the loop do with the songs? What did it do with the numbers? A run with no error answers neither.
-- Q8: Trace your own lines by hand on paper, with the list written out after each line that changes it. Does your count match the list you ended with?
-- Q8: Which of your lines change the list, and which only print? Slide 8 explains why the order matters.
-- Lab Step 3: Read the last line of the error for its type, then the line number it names. What is on that line, and which source in the lab says what that line must do?
-- Lab Step 4: Trace pass one by hand. What does the counter hold when the print line runs, and when does it change? Slide 17 compares three counter designs.
+- Q1 and Q2: Which line of Lab Step 1 printed the first song? What did you write down as the index before you ran it, and what did the run show?
+- Q2: How many items does the list hold? Count the index values you could use if you started from the first item and moved one item at a time. Which of those did you use in Step 1?
+- Q3: Where in Lab Step 2 do you see what `append()` hands back? Which two things does the question ask you to look at separately?
+- Q4: What does Lab Step 3 say `remove()` takes as input? Look at the list and ask whether the value you gave appears among its items.
+- Q5: Which words in the report name the error type? Which line does it point to? Read that line and the list side by side, letter by letter.
+- Q5: If an error stops the program at one line, which later lines get to run?
+- Q6: In `for song in songs`, which name is the list and which name is the loop variable? What did Lab Step 4 print when you put only the loop variable in `print()`?
+- Q7: Write out the counter's value at the start of the first pass, at the print, and after the add-one line. Does the number you see at the print match what the specification wants?
+- Q8: Which Lab Step shows how to get one item by its index? What fact from Q2 tells you which index belongs to the last item of any list? Before you run anything, work out by hand what the list holds after each of the first two jobs.
+- Q8: What does the lab say `remove()` does when more than one item matches the name?
+- Lab Step 3: Which line did Python name? What is the exact title in the list, and what is the exact title in your `remove()` line? Do they match character by character?
+- Lab Step 4: Where does your counter start, and does it change before or after the `print()` line? Trace the first two passes by hand.

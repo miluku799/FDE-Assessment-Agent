@@ -7,83 +7,97 @@ date: 2026-11-16
 outcomes: LO-1, LO-2, LO-3, LO-4, LO-5
 ---
 
-# Quiz: Build playlist.py, a numbered playlist you can add to and remove from
+# Quiz: build playlist.py, a numbered playlist you can add to and remove from
 
-Answer every question. Multiple choice questions have one correct answer unless stated.
+Answer every question. Each multiple choice question has exactly one correct answer.
 
-Python runs a file from the top line to the bottom line. An error stops the program at the line that causes it. A list is a group of items kept in order between square brackets, and an index is an item's position in the list.
+Words used in this quiz: a **list** keeps items in order inside square brackets. An **item** is one value in a list. An **index** is the number in square brackets that picks one item, such as `songs[2]`. A **method** is a function you call with a dot after the list, such as `songs.append("x")`. `None` is Python's value that means "no value". An `IndexError` is the error Python gives when an index does not exist in the list. A `ValueError` is the error Python gives when a value is not acceptable for the call. A **loop variable** is the name after `for`, which holds the current thing on each pass. A **counter** is a variable you change yourself to count.
 
-## Question 1
-
-<!-- item: Q1 | outcome: LO-2 | difficulty: basic -->
-
-The file `playlist.py` starts with this list.
+The class playlist program, `playlist.py`, starts with this list. Questions 1 to 7 use it.
 
 ```python
 songs = ["Sunrise Walk", "Blue Window", "Paper Planes", "Night Bus"]
 ```
 
-Which line prints the first song, `Sunrise Walk`?
+## Question 1
 
-A. `print(songs[1])`
-B. `print(songs[0])`
-C. `print(len(songs))`
-D. `print(songs[4])`
+<!-- item: Q1 | outcome: LO-2 | difficulty: basic -->
+
+The class wants `playlist.py` to print the first song in `songs`. Which expression gives "Sunrise Walk"?
+
+A. `songs[1]`
+
+B. `songs[0]`
+
+C. `len(songs)`
+
+D. `songs.first()`
 
 ## Question 2
 
 <!-- item: Q2 | outcome: LO-2 | difficulty: basic -->
 
-In `playlist.py`, the list `songs` holds four items. The function `len()` returns the number of items in a list. Which statement is true?
+The list `songs` holds four songs and nothing has been added or removed. Which statement about it is true?
 
-A. `len(songs)` gives 4, the last valid index is 4, and `songs[4]` gives `Night Bus`.
-B. `len(songs)` gives 4, the last valid index is 3, and `songs[4]` gives `None`.
-C. `len(songs)` gives 4, the last valid index is 3, and `songs[4]` stops the program with an `IndexError`.
-D. `len(songs)` gives 3, the last valid index is 3, and `songs[4]` stops the program with an `IndexError`.
+A. `len(songs)` is 4, the last index is 4, and `songs[4]` gives "Night Bus".
+
+B. `len(songs)` is 3, the last index is 3, and `songs[3]` gives "Night Bus".
+
+C. `len(songs)` is 4, the last index is 3, and `songs[4]` raises an `IndexError`.
+
+D. `len(songs)` is 4, the last index is 3, and `songs[4]` gives `None`.
 
 ## Question 3
 
 <!-- item: Q3 | outcome: LO-3 | difficulty: basic -->
 
-A method is a function you call with a dot after a value. In `playlist.py`, `songs` holds four songs. A learner runs this line.
+The class adds a song, then prints two things.
 
 ```python
-x = songs.append("Garden Song")
+result = songs.append("Garden Song")
+print(len(songs))
+print(result)
 ```
 
-What do `songs` and `x` hold after that line runs?
+What do the two `print()` lines show?
 
-A. `songs` still holds four songs, and `x` holds a new list of five songs.
-B. `songs` still holds four songs, and `x` holds the text `Garden Song`.
-C. `songs` holds five songs, and `x` holds the same five-song list.
-D. `songs` holds five songs, and `x` holds `None`, which means nothing was handed back.
+A. The first line shows 5 and the second line shows `None`.
+
+B. The first line shows 5 and the second line shows the new five-song list.
+
+C. The first line shows 4 and the second line shows `None`.
+
+D. The first line shows 5 and the second line shows the text Garden Song.
 
 ## Question 4
 
 <!-- item: Q4 | outcome: LO-3 | difficulty: standard -->
 
-In `playlist.py`, after the `append()` line, `songs` holds five items in this order: `Sunrise Walk`, `Blue Window`, `Paper Planes`, `Night Bus`, `Garden Song`. The file then runs this line.
+A student wants to drop "Paper Planes", which sits at index 2, so they write this line on the starting four-song list.
 
 ```python
-songs.remove(1)
+songs.remove(2)
 ```
 
-What happens?
+What happens when Python runs this line?
 
-A. Python stops with a `ValueError`, because no item in the list equals the number 1.
-B. Python removes `Blue Window`, because 1 is the index of the second song.
-C. Python removes `Sunrise Walk`, because 1 means the first song.
-D. Nothing changes and the program carries on, because there is nothing to remove.
+A. It removes "Paper Planes", because 2 is the index of that song.
+
+B. It removes "Blue Window", because 2 counts the songs from one.
+
+C. It changes nothing and the program carries on to the next line.
+
+D. It stops with a `ValueError`, because no item in the list equals 2.
 
 ## Question 5
 
 <!-- item: Q5 | outcome: LO-5 | difficulty: standard -->
 
-**Requirement:** The four starting titles stay as written in the list, and the finished program ends with four songs and no error.
+**Requirement:** This is the class's written specification. Running the program below must print `Songs: 4` and `First song: Sunrise Walk`, and it must end with no error.
 
-A classmate runs this version of `playlist.py`. The line numbers are not part of the file.
+Here is the program, with line numbers on the left. The numbers are not part of the code.
 
-```python
+```text
 1  songs = ["Sunrise Walk", "Blue Window", "Paper Planes", "Night Bus"]
 2  songs.append("Garden Song")
 3  songs.remove("Blue Windows")
@@ -91,38 +105,36 @@ A classmate runs this version of `playlist.py`. The line numbers are not part of
 5  print("First song:", songs[0])
 ```
 
-Nobody has captured a real run of this file, so no error text is shown. Use what you know about `remove()` to judge the classmate's notes. Which set of notes gives the error type, the failing line, and the right next step?
+When you run it, Python stops on line 3 and reports a `ValueError`. The program prints no lines at all. This output was worked out by hand from the code.
 
-A. `IndexError` on line 5. Change `songs[0]` to `songs[1]`.
-B. `ValueError` on line 3. Compare the name in `remove()` with the list, letter by letter, and fix the name in line 3 only.
-C. `ValueError` on line 3. Change `Blue Window` in line 1 to `Blue Windows`, so the two names match.
-D. `ValueError` on line 3, but lines 4 and 5 still print before the program stops.
+Does this output meet the requirement? What does it show, and what does it not show?
 
 ## Question 6
 
 <!-- item: Q6 | outcome: LO-4 | difficulty: basic -->
 
-A `for` loop repeats its indented lines once for each item in a list. The loop variable is the name that holds the current item. In `playlist.py`, `songs` now holds `Sunrise Walk`, `Paper Planes`, `Night Bus`, and `Garden Song`, in that order. The file runs this loop.
+A student writes a `for` loop over the four-song list.
 
 ```python
 for song in songs:
     print(song)
 ```
 
-What does `song` hold on the second pass of the loop?
+What does this loop print?
 
-A. The number 1, because it counts positions from 0.
-B. The number 2, because it counts passes from 1.
-C. `Paper Planes`
-D. `Sunrise Walk`, because the loop variable keeps the first item.
+A. The numbers 0, 1, 2, and 3, one per line.
+
+B. The numbers 1, 2, 3, and 4, one per line.
+
+C. The four song titles, one per line, in list order.
+
+D. The word `song`, four times, one per line.
 
 ## Question 7
 
 <!-- item: Q7 | outcome: LO-4 | difficulty: standard -->
 
-**Requirement:** The numbered lines must run from 1 to 4, one line per song, in list order. This is the written specification for the playlist.
-
-A learner writes this loop. A counter is a variable you change yourself to count. In `playlist.py`, `songs` holds `Sunrise Walk`, `Paper Planes`, `Night Bus`, and `Garden Song`, in that order.
+After one song is added and one is removed, the list holds Sunrise Walk, Paper Planes, Night Bus, and Garden Song, in that order. The class's written specification says the numbers must run from 1 to 4. A student runs this code.
 
 ```python
 number = 0
@@ -131,7 +143,7 @@ for song in songs:
     number = number + 1
 ```
 
-The program runs to the end with no error. Worked out by hand from the code, not captured from a run, it prints these four lines.
+It prints these four lines. This output was worked out by hand from the code.
 
 ```text
 0 Sunrise Walk
@@ -140,30 +152,40 @@ The program runs to the end with no error. Worked out by hand from the code, not
 3 Garden Song
 ```
 
-What does this output prove, and what does it not prove? Give your verdict against the requirement.
+Which single change makes the output match the specification?
+
+A. Change `print(number, song)` to `print(song, number)`.
+
+B. Change `number = 0` to `number = 1`.
+
+C. Move `number = number + 1` above the loop and keep `number = 0`.
+
+D. Change `for song in songs:` to `for number in songs:`.
 
 ## Question 8
 
 <!-- item: Q8 | outcome: LO-1 | difficulty: stretch -->
 
-**Transfer.** A student keeps a homework to-do list in a Python file. The list starts like this.
+**Transfer.** A student keeps homework in a list instead of songs.
 
 ```python
-tasks = ["Math worksheet", "Read chapter 3", "Science report"]
+tasks = ["Math sheet", "Essay draft", "Lab report", "Math sheet"]
 ```
 
-Write the lines that do all of these, in an order that works.
+The student wants a short program that does these jobs, in this order:
 
-1. Add `History essay` to the end of the list.
-2. Remove `Read chapter 3` by name.
-3. Print the word `Tasks:` and then the number of tasks.
-4. Print the words `First task:` and then the first task.
+1. Drop a finished "Math sheet" task, using one `remove()` line with the name `"Math sheet"`.
+2. Add "Read chapter 4" to the end of the list.
+3. Print `Tasks:` and how many tasks are left.
+4. Print `Last task:` and the last task in the list. This line must still show the last task if more tasks are added to the list later.
 5. Print every task on its own line, numbered from 1.
 
-Then write the lines the program prints, worked out by hand.
+Write the program. Then write the six lines it prints, in order.
 
 ## Predict and reflect
 
-**Predict.** Before you run Step 3 of the lab, write what you expect to see when you turn on the starter's `remove()` line exactly as written. Write whether the two print lines below it will print anything.
+These two prompts are not graded.
 
-**Reflect.** After the step, write what actually happened and whether your prediction held. Neither answer is graded for being right.
+**Predict.** Before you turn on the starter's `remove()` line in Lab Step 3, write what you expect to see when you run it. Write whether the two `print()` lines below it will show anything, and which line of the file you expect Python to name.
+
+**Reflect.** After the step, write what actually happened. Say whether your prediction matched, and what you would check first the next time Python stops with an error.
